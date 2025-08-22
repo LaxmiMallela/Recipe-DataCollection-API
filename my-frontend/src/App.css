@@ -1,0 +1,137 @@
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Headings */
+h1, h2, h3 {
+  font-weight: 600;
+  color: #ff6b35;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* Recipe Grid */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+/* Recipe Card */
+.recipe-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.recipe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.recipe-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e85a0c;
+  margin-bottom: 6px;
+}
+
+.recipe-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.recipe-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 12px;
+  color: #444;
+}
+
+/* Nutrient Section */
+.nutrient-box {
+  background: #fff7f2;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 13px;
+}
+
+.nutrient-box h4 {
+  font-size: 14px;
+  color: #d35400;
+  margin-bottom: 6px;
+}
+
+.nutrient-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nutrient-table td {
+  padding: 4px 6px;
+  color: #333;
+}
+
+.nutrient-table td:first-child {
+  font-weight: 500;
+}
+
+/* Form */
+.recipe-form {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0px 6px 14px rgba(0,0,0,0.08);
+  padding: 22px;
+  margin: 25px auto;
+  max-width: 600px;
+}
+
+.recipe-form h4 {
+  color: #ff6b35;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.recipe-form input,
+.recipe-form textarea,
+.recipe-form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.recipe-form input:focus,
+.recipe-form textarea:focus,
+.recipe-form select:focus {
+  outline: none;
+  border: 1px solid #ff6b35;
+  box-shadow: 0 0 6px rgba(255,107,53,0.4);
+}
+
+.recipe-form button {
+  background: #ff6b35;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  width: 100%;
+}
+
+.recipe-form button:hover {
+  background: #e65c00;
+}
