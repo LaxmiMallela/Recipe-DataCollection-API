@@ -16,7 +16,7 @@ function App() {
 
   // Add recipe
   const addRecipe = (recipe) => {
-    fetch("http://localhost:5000/api/recipes", {
+    fetch("https://recipe-datacollection-api-backend.onrender.com/api/recipes", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(recipe),
