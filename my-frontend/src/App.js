@@ -8,7 +8,7 @@ function App() {
 
   // Fetch recipes from backend
   useEffect(() => {
-    fetch("https://recipe-datacollection-api-backend.onrender.com")
+    fetch("https://recipe-datacollection-api-backend.onrender.com/api/recipes")
       .then((res) => res.json())
       .then((data) => setRecipes(data))
       .catch((err) => console.error("Error fetching recipes:", err));
