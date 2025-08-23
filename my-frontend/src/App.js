@@ -8,7 +8,7 @@ function App() {
 
   // Fetch recipes from backend
   useEffect(() => {
-    fetch("https://recipe-datacollection-api-backend.onrender.com/api/recipes")
+    fetch("http://localhost:5000/api/recipes")
       .then((res) => res.json())
       .then((data) => setRecipes(data))
       .catch((err) => console.error("Error fetching recipes:", err));
@@ -16,29 +16,18 @@ function App() {
 
   // Add recipe
   const addRecipe = (recipe) => {
-  fetch("https://recipe-datacollection-api-backend.onrender.com/api/recipes", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(recipe),
-  })
-    .then((res) => {
-      if (!res.ok) {
-        throw new Error(`Server error: ${res.status}`);
-      }
-      return res.json();
+    fetch("http://localhost:5000/api/recipes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(recipe),
     })
-    .then((newRecipe) => {
-      if (!newRecipe || typeof newRecipe !== "object") {
-        throw new Error("Invalid response from server");
-      }
-      setRecipes((prevRecipes) => [newRecipe, ...prevRecipes]);
-    })
-    .catch((err) => {
-      console.error("Error adding recipe:", err);
-      alert("Failed to add recipe. Please try again.");
-    });
-};
-
+      .then((res) => res.json())
+      .then((newRecipe) => {
+        // ✅ Use functional update to prevent stale state
+        setRecipes((prevRecipes) => [newRecipe, ...prevRecipes]);
+      })
+      .catch((err) => console.error("Error adding recipe:", err));
+  };
 
   return (
     <div className="container">
